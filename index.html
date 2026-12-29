@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduGuide - Demo</title>
+  <meta name="claude:search" content="EduGuide is an animated education guidance website. Check which scholarships, exams and admission routes may fit you, explore study abroad exams, universities and scholarships, and browse state scholarships and trusts.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#home" class="logo">🎓 EduGuide</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#eligibility">My eligibility</a>
+      <a href="#abroad">Study abroad</a>
+      <a href="#states">State scholarships</a>
+      <a href="#career">Career guide</a>
+      <a href="#saved">Saved (<b id="savedCount">0</b>)</a>
+    </nav>
+    <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
+  </header>
+
+  <!-- ========== HOME ========== -->
+  <div class="view" id="home">
+    <section class="hero">
+      <div class="bubbles" aria-hidden="true"><span>📚</span><span>🎓</span><span>✏️</span><span>🔬</span><span>🏆</span><span>🌍</span></div>
+      <h1 class="words">Your future starts here</h1>
+      <p class="typing">Find your <span id="typed">scholarship</span><i aria-hidden="true">|</i></p>
+      <a href="#eligibility" class="btn light pulse">Check what you can get</a>
+      <p class="note">Always confirm on the official website before applying.</p>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+    <div class="wrap">
+      <h2 class="shine">Where do you want to go?</h2>
+      <div class="bento">
+        <a href="#abroad" class="tile big"><span>✈️</span><h3>Study abroad</h3><p>Universities, exams, dates and scholarships</p></a>
+        <a href="#eligibility" class="tile"><span>🎯</span><h3>My eligibility</h3><p>See your matches in seconds</p></a>
+        <a href="#states" class="tile"><span>📍</span><h3>State scholarships</h3><p>Government schemes and trusts</p></a>
+        <a href="#career" class="tile wide"><span>🧭</span><h3>Career guide</h3><p>What to do after 10th and 12th</p></a>
+      </div>
+      <h2 class="shine">How it works</h2>
+      <ol class="road">
+        <li><b>1</b><h3>Tell us about you</h3><p>Class, marks and a few details.</p></li>
+        <li><b>2</b><h3>See your matches</h3><p>Scholarships, exams and admission routes.</p></li>
+        <li><b>3</b><h3>Apply</h3><p>On the official website.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ========== ELIGIBILITY ========== -->
+  <div class="view" id="eligibility">
+    <section class="banner"><h1 class="words">What can you get?</h1><p>Answer a few questions. We do the matching.</p></section>
+    <div class="wrap">
+      <form id="form" class="finderbar">
+        <label>Class / Year <select id="level" required></select></label>
+        <label id="courseBox" hidden>Course type <select id="course"><option value="">Not sure</option><option value="diploma">Diploma</option><option value="pro">Professional degree (Engineering, Medical etc.)</option><option value="other">Other (BA, BCom, BSc, Junior college)</option></select></label>
+        <label>Marks in last exam (%) <input id="marks" type="number" min="0" max="100" step="0.01" required></label>
+        <label>State <select id="state"><option value="Maharashtra">Maharashtra</option><option value="other">Other state</option></select></label>
+        <label>Gender (optional) <select id="gender"><option value="">Prefer not to say</option><option value="F">Female</option><option value="M">Male</option></select></label>
+        <label>Family income a year (optional) <select id="income"><option value="">Prefer not to say</option><option value="250000">Up to ₹2.5 lakh</option><option value="350000">₹2.5 to 3.5 lakh</option><option value="450000">₹3.5 to 4.5 lakh</option><option value="800000">₹4.5 to 8 lakh</option><option value="999999999">Above ₹8 lakh</option></select></label>
+        <label>Category (optional) <select id="category"><option value="">Prefer not to say</option><option value="General">Open / General / EWS</option><option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option><option value="VJNT">VJNT</option><option value="SBC">SBC</option></select></label>
+        <button class="btn">Show my results</button>
+      </form>
+      <p class="muted">Your answers stay on this device. They are not sent anywhere.</p>
+      <div id="result" aria-live="polite"><p class="empty"><span>🎯</span>Your results will appear here.</p></div>
+    </div>
+  </div>
+
+  <!-- ========== STUDY ABROAD ========== -->
+  <div class="view" id="abroad">
+    <section class="sky">
+      <div class="plane" aria-hidden="true">✈️</div>
+      <div class="cloud c1" aria-hidden="true">☁️</div><div class="cloud c2" aria-hidden="true">☁️</div>
+      <h1 class="words">Study anywhere in the world</h1>
+      <p>Pick what you want to see.</p>
+    </section>
+    <div class="wrap">
+      <div class="subtabs">
+        <button data-tab="unis" class="on"><span>🏛️</span>Universities</button>
+        <button data-tab="exams"><span>📝</span>Exams &amp; dates</button>
+        <button data-tab="money"><span>💰</span>Scholarships</button>
+        <button data-tab="journey"><span>🧭</span>How to go</button>
+      </div>
+
+      <div class="panel" id="tab-unis">
+        <p class="muted">Bachelor's degrees starting in 2027. A selection, not every university. Collected from web sources on 28 December 2026: confirm on official websites.</p>
+        <div id="countries" class="chips"></div>
+        <div id="uniList"></div>
+      </div>
+
+      <div class="panel" id="tab-exams" hidden>
+        <h2 class="shine">Tap a card to flip it</h2>
+        <div id="flips" class="flips"></div>
+        <h2 class="shine">SAT dates 2027</h2>
+        <div class="calendar">
+          <div><b>6</b>March<small>Register by 19 Feb</small></div>
+          <div><b>1</b>May<small>Register by 16 Apr</small></div>
+          <div><b>5</b>June<small>Register by 21 May</small></div>
+        </div>
+        <p class="muted">Expected, not final: 28 Aug, 18 Sep, 9 Oct, 6 Nov, 4 Dec. IELTS and TOEFL are held many times a year.</p>
+      </div>
+
+      <div class="panel" id="tab-money" hidden>
+        <p class="muted">Collected from web sources on 28 December 2026. Confirm on the official website.</p>
+        <div id="tickets"></div>
+      </div>
+
+      <div class="panel" id="tab-journey" hidden>
+        <ol class="timeline">
+          <li><span>🔎</span>Choose your course and country.</li>
+          <li><span>📝</span>Take the exams your university asks for.</li>
+          <li><span>📨</span>Apply to universities and get an offer letter.</li>
+          <li><span>💰</span>Apply for scholarships or an education loan.</li>
+          <li><span>🛂</span>Apply for your passport and student visa.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== STATE SCHOLARSHIPS ========== -->
+  <div class="view" id="states">
+    <section class="banner warm"><h1 class="words">Help close to home</h1><p>Choose where you study.</p></section>
+    <div class="wrap">
+      <div id="stateChips" class="chips"></div>
+      <p class="muted">Collected from web sources on 28 December 2026. You fill the real form on the official website.</p>
+      <div id="stateList"></div>
+    </div>
+  </div>
+
+  <!-- ========== CAREER GUIDE ========== -->
+  <div class="view" id="career">
+    <section class="banner"><h1 class="words">Choose your next step</h1><p>Simple options after 10th and 12th.</p></section>
+    <div class="wrap">
+      <div id="careerChips" class="chips"></div>
+      <div id="careerList" class="cards"></div>
+    </div>
+  </div>
+
+  <!-- ========== SAVED ========== -->
+  <div class="view" id="saved">
+    <section class="banner warm"><h1 class="words">Your saved list</h1><p>Saved only in this browser.</p></section>
+    <div class="wrap"><div id="savedList"></div></div>
+  </div>
+
+  <footer>EduGuide · Always check the official website before applying.</footer>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
